@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Princess Pink - ลิงก์รวมร้าน ช่องทางชำระเงิน และรีวิวลูกค้า</title>
+  <!-- Google Fonts: Mali & Prompt (Rounded Thai-friendly typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            princess: {
+              50: '#fff5f8',
+              100: '#ffeaf2',
+              200: '#ffd6e7',
+              300: '#ffb3d1',
+              400: '#ff85b3',
+              500: '#f55c96',
+              600: '#d93875',
+              700: '#b32459',
+            },
+            champagne: {
+              100: '#fbf6e9',
+              200: '#f3e5c3',
+              300: '#e8c77b',
+              400: '#d4af37',
+              500: '#b89228',
+            }
+          },
+          fontFamily: {
+            mali: ['Mali', 'Prompt', 'sans-serif'],
+            prompt: ['Prompt', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --pp-bg-1: #fff5f8;
+      --pp-bg-2: #ffeaf2;
+      --pp-accent: #f55c96;
+      --pp-accent-soft: #ffd6e7;
+      --pp-gold: #d4af37;
+      --pp-gold-light: #e8c77b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 214, 231, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(232, 199, 123, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 179, 209, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, var(--pp-bg-1) 0%, var(--pp-bg-2) 100%);
+      color: #5c3a47;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Mali', 'Prompt', sans-serif;
+    }
+
+    /* Lace-inspired soft card */
+    .princess-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid #ffd6e7;
+      box-shadow:
+        0 10px 28px -8px rgba(245, 92, 150, 0.16),
+        0 2px 6px rgba(212, 175, 55, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+    }
+
+    .princess-card-lace {
+      position: relative;
+    }
+    .princess-card-lace::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 21px;
+      border: 1px dashed rgba(245, 92, 150, 0.28);
+      pointer-events: none;
+    }
+
+    /* Glossy primary button */
+    .btn-glossy {
+      background: linear-gradient(180deg, #ff85b3 0%, #f55c96 100%);
+      color: #ffffff;
+      border: 1.5px solid #ffd6e7;
+      box-shadow:
+        0 6px 18px -4px rgba(245, 92, 150, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-glossy:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 22px -4px rgba(245, 92, 150, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
+    .btn-glossy:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f3e5c3 0%, #e8c77b 100%);
+      color: #5c3a47;
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25), inset 0 1px 2px rgba(255,255,255,0.8);
+      transition: transform 0.15s ease;
+    }
+    .btn-gold:active {
+      transform: scale(0.96);
+    }
+
+    .btn-line-cta {
+      background: linear-gradient(180deg, #27c868 0%, #10b954 100%);
+      color: #ffffff;
+      border: 1.5px solid #a8f0c3;
+      box-shadow:
+        0 8px 20px -4px rgba(16, 185, 84, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-line-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* Lace scalloped divider */
+    .lace-divider {
+      height: 12px;
+      background-image: radial-gradient(circle at 6px 0, transparent 4px, rgba(255, 179, 209, 0.45) 4.5px, rgba(255, 179, 209, 0.45) 6px, transparent 6.5px);
+      background-size: 12px 12px;
+      background-repeat: repeat-x;
+    }
+
+    /* Falling particles layer */
+    #falling-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+    .falling-item {
+      position: absolute;
+      top: -60px;
+      will-change: transform, opacity;
+      animation-name: ppFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      opacity: 0.82;
+    }
+    @keyframes ppFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--rot, 360deg));
+        opacity: 0;
+      }
+    }
+
+    /* Click burst layer */
+    #burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: ppBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ppBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      40% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--tr));
+        opacity: 0;
+      }
+    }
+
+    /* Floating subtle animation */
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-soft-float {
+      animation: softFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #fff5f8; }
+    ::-webkit-scrollbar-thumb { background: #ffb3d1; border-radius: 999px; }
+
+    /* Input styling */
+    .pp-input {
+      width: 100%;
+      background: #fff9fb;
+      border: 1.5px solid #ffd6e7;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #5c3a47;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pp-input:focus {
+      border-color: #f55c96;
+      box-shadow: 0 0 0 3px rgba(245, 92, 150, 0.14);
+      background: #ffffff;
+    }
+
+    /* Admin tab active */
+    .admin-tab-active {
+      background: linear-gradient(180deg, #ff85b3 0%, #f55c96 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(245, 92, 150, 0.35);
+    }
+  </style>
+</head>
+<body class="font-prompt antialiased">
+
+  <!-- Falling SVG/PNG Particles Layer -->
+  <div id="falling-layer" aria-hidden="true"></div>
+
+  <!-- Click Burst Stickers Layer -->
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== PUBLIC FRONTEND VIEW ==================== -->
+  <div id="public-view" class="relative z-20 min-h-screen pb-28">
+    <!-- Top Floating Controls -->
+    <header class="sticky top-0 z-30 px-3 pt-3 pb-1 max-w-md mx-auto flex items-center justify-between gap-2">
+      <!-- Effect Quick Toggles -->
+      <div class="flex items-center gap-1.5">
+        <button id="toggle-falling-btn" type="button" title="เปิดหรือปิดเอฟเฟกต์ของตก"
+          class="princess-card px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium text-princess-600 hover:bg-princess-50 active:scale-95 transition">
+          <span class="w-4 h-4 inline-flex items-center justify-center" id="falling-btn-icon"></span>
+          <span id="falling-btn-label">โปรยปราย</span>
+        </button>
+        <button id="toggle-sfx-btn" type="button" title="เปิดหรือปิดเสียงกด"
+          class="princess-card px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium text-princess-600 hover:bg-princess-50 active:scale-95 transition">
+          <span class="w-4 h-4 inline-flex items-center justify-center" id="sfx-btn-icon"></span>
+          <span id="sfx-btn-label">เสียงกด</span>
+        </button>
+      </div>
+      <!-- Subtle Admin Link -->
+      <a href="#/admin" class="princess-card px-3 py-1.5 flex items-center gap-1.5 text-xs font-medium text-champagne-500 hover:text-princess-600 transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 4.8L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-1.2L12 2z"/>
+        </svg>
+        <span>แอดมิน</span>
+      </a>
+    </header>    <main class="max-w-md mx-auto px-3.5 pt-2 flex flex-col gap-5">
+      <!-- 1. COVER & PROFILE CARD -->
+      <section class="princess-card overflow-hidden">
+        <!-- Cover Banner -->
+        <div class="relative h-40 w-full bg-gradient-to-br from-princess-200 via-princess-100 to-champagne-100 overflow-hidden">
+          <img id="pub-cover-img" src="" alt="ภาพปกหน้าร้าน" class="w-full h-full object-cover transition-opacity duration-300" />
+          <div id="pub-cover-fallback" class="absolute inset-0 flex items-center justify-center opacity-70 pointer-events-none">
+            <!-- Decorative SVG Lace Cover Pattern -->
+            <svg viewBox="0 0 400 160" class="w-full h-full" fill="none">
+              <circle cx="60" cy="40" r="35" fill="#fff" fill-opacity="0.35"/>
+              <circle cx="340" cy="120" r="50" fill="#fff" fill-opacity="0.35"/>
+              <path d="M0 130 Q 50 110 100 130 T 200 130 T 300 130 T 400 130 L 400 160 L 0 160 Z" fill="#fff" fill-opacity="0.5"/>
+              <path d="M180 42l6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14z" fill="#e8c77b" fill-opacity="0.7"/>
+              <path d="M310 38l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9z" fill="#fff" fill-opacity="0.9"/>
+              <path d="M95 88l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9z" fill="#f55c96" fill-opacity="0.45"/>
+            </svg>
+          </div>
+          <!-- Soft gradient bottom fade -->
+          <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white to-transparent"></div>
+        </div>
+
+        <!-- Avatar with Custom Frame Overlay -->
+        <div class="relative -mt-16 flex flex-col items-center px-5 pb-6 text-center">
+          <button type="button" id="avatar-burst-btn" class="relative w-32 h-32 flex items-center justify-center focus:outline-none group">
+            <!-- Avatar Image -->
+            <div class="w-24 h-24 rounded-full overflow-hidden border-[3px] border-white shadow-md bg-princess-100 flex items-center justify-center">
+              <img id="pub-avatar-img" src="" alt="รูปโปรไฟล์ร้าน" class="w-full h-full object-cover" />
+              <div id="pub-avatar-fallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-princess-100 to-princess-200">
+                <!-- Cute SVG Tiara placeholder -->
+                <svg class="w-12 h-12 text-princess-500" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 42L14 20L26 31L32 16L38 31L50 20L54 42H10Z" fill="#ffd6e7" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
+                  <rect x="10" y="42" width="44" height="7" rx="3.5" fill="#e8c77b" stroke="#d4af37" stroke-width="2"/>
+                  <circle cx="32" cy="14" r="3.5" fill="#f55c96"/>
+                  <circle cx="14" cy="18" r="2.5" fill="#ff85b3"/>
+                  <circle cx="50" cy="18" r="2.5" fill="#ff85b3"/>
+                </svg>
+              </div>
+            </div>
+            <!-- Frame Overlay (Custom PNG URL or Built-in SVG Preset) -->
+            <div id="pub-frame-overlay" class="absolute inset-0 pointer-events-none flex items-center justify-center transition-transform duration-300 group-active:scale-95"></div>
+          </button>
+
+          <!-- Status Badge -->
+          <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-princess-50 border border-princess-200 text-xs font-medium text-princess-600 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <svg class="w-3.5 h-3.5 text-champagne-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9H3zm0 2h18v2H3v-2z"/>
+            </svg>
+            <span id="pub-status-text">เปิดรับออเดอร์ปกติ</span>
+          </div>
+
+          <!-- Shop Name & Bio -->
+          <h1 id="pub-shop-name" class="font-display text-2xl font-bold text-princess-700 mt-2.5 tracking-tight">
+            Princess Pink Shop
+          </h1>
+          <p id="pub-shop-bio" class="text-sm text-[#7a5262] mt-1.5 leading-relaxed max-w-xs">
+            ร้านค้าออนไลน์สุดคิ้วท์ แพ็กแน่น ส่งไว ตอบแชทใจดี พร้อมส่งทุกวันค่ะ
+          </p>
+
+          <!-- Quick Rating Pill -->
+          <div class="mt-3 flex items-center gap-2 text-xs text-[#8a6070]">
+            <div id="pub-hero-stars" class="flex items-center gap-0.5"></div>
+            <span id="pub-hero-rating-text" class="font-semibold text-princess-600">5.0</span>
+            <span class="text-princess-300">|</span>
+            <a href="#reviews-section" class="underline decoration-princess-300 underline-offset-2 hover:text-princess-600">
+              ดูรีวิวลูกค้า (<span id="pub-hero-review-count">0</span>)
+            </a>
+          </div>
+        </div>
+      </section>      <!-- 2. CONTACT & ORDER LINKS -->
+      <section class="flex flex-col gap-3">
+        <!-- Prominent LINE CTA -->
+        <a id="pub-line-cta" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn-line-cta rounded-[22px] px-5 py-4 flex items-center justify-between gap-3 group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-white/95 flex items-center justify-center shadow-sm shrink-0">
+              <!-- Custom LINE Bubble SVG -->
+              <svg class="w-7 h-7 text-[#10b954]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.5 4.9 3.9 6.3-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.3.2-.1 2.7-1.8 3.8-2.6.8.2 1.7.3 2.7.3 5.5 0 10-3.6 10-8S17.5 3 12 3zm-3.8 10.2H6.4a.5.5 0 01-.5-.5V9.1a.5.5 0 011 0v3.1h1.3a.5.5 0 010 1zm1.8-.5a.5.5 0 01-1 0V9.1a.5.5 0 011 0v3.6zm4.2 0a.5.5 0 01-.9.3l-1.9-2.5v2.2a.5.5 0 01-1 0V9.1a.5.5 0 01.9-.3l1.9 2.5V9.1a.5.5 0 011 0v3.6zm3.2-2.2a.5.5 0 010 1h-1.4v.7h1.4a.5.5 0 010 1h-1.9a.5.5 0 01-.5-.5V9.1a.5.5 0 01.5-.5h1.9a.5.5 0 010 1h-1.4v.9h1.4z"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="font-display font-bold text-base leading-tight">สั่งซื้อ / ติดต่อทาง LINE</div>
+              <div id="pub-line-subtitle" class="text-xs text-white/90 mt-0.5">กดแอดไลน์เพื่อสอบถามหรือแจ้งสลิปได้เลย</div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+
+        <!-- Dynamic Contact Links Grid -->
+        <div id="pub-links-list" class="flex flex-col gap-2.5"></div>
+      </section>
+
+      <div class="lace-divider"></div>
+
+      <!-- 3. PAYMENT & TRANSFER SECTION -->
+      <section class="princess-card princess-card-lace p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-champagne-100 border border-champagne-200 flex items-center justify-center text-champagne-500">
+              <svg class="w-4.5 h-4.5 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <path d="M2 10h20"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="font-display font-bold text-lg text-princess-700 leading-tight">ช่องทางชำระเงิน</h2>
+              <p class="text-[11px] text-[#9b7282]">แตะปุ่มคัดลอกเพื่อวางในแอปธนาคารได้เลยค่ะ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KBANK Card -->
+        <div class="rounded-2xl bg-gradient-to-br from-[#f2fcf5] to-white border border-[#bce9cb] p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Custom KBANK SVG Badge -->
+            <div class="w-11 h-11 rounded-xl bg-[#138f2d] flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="#ffffff" stroke-width="2"/>
+                <path d="M14 12v16M14 20l10-8M18 17l8 11" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-[#138f2d] tracking-wide">ธนาคารกสิกรไทย (KBANK)</div>
+              <div id="pub-kbank-number" class="font-display font-bold text-base text-[#3b2a31] tracking-wider truncate">012-3-45678-9</div>
+              <div id="pub-kbank-name" class="text-xs text-[#7a5262] truncate">น.ส. พริ้นเซส พิงค์</div>
+            </div>
+          </div>
+          <button type="button" data-copy-target="kbank" class="copy-pay-btn shrink-0 px-3.5 py-2 rounded-xl bg-[#138f2d] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>คัดลอก</span>
+          </button>
+        </div>
+               <!-- TrueMoney Wallet Card -->
+        <div class="rounded-2xl bg-gradient-to-br from-[#fff7f0] to-white border border-[#ffd2ad] p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Custom TrueMoney SVG Badge -->
+            <div class="w-11 h-11 rounded-xl bg-[#ff6600] flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+                <rect x="7" y="10" width="26" height="20" rx="5" stroke="#fff" stroke-width="2.5"/>
+                <path d="M25 20h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="25" cy="20" r="2.2" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-[#e65c00] tracking-wide">TrueMoney Wallet</div>
+              <div id="pub-wallet-number" class="font-display font-bold text-base text-[#3b2a31] tracking-wider truncate">081-234-5678</div>
+              <div id="pub-wallet-name" class="text-xs text-[#7a5262] truncate">น.ส. พริ้นเซส พิงค์</div>
+            </div>
+          </div>
+          <button type="button" data-copy-target="wallet" class="copy-pay-btn shrink-0 px-3.5 py-2 rounded-xl bg-[#ff6600] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>คัดลอก</span>
+          </button>
+        </div>
+
+        <!-- PromptPay QR Code Card -->
+        <div class="rounded-2xl bg-gradient-to-br from-princess-50 to-white border border-princess-200 p-4 flex flex-col items-center text-center gap-3">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-princess-200 text-xs font-semibold text-[#1b3c73]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2v1h-2zM20 14h1v2h-1z"/>
+            </svg>
+            <span>PromptPay QR Code</span>
+          </div>
+
+          <div class="w-48 h-48 rounded-2xl bg-white p-2.5 border-2 border-champagne-200 shadow-sm flex items-center justify-center overflow-hidden">
+            <img id="pub-qr-img" src="" alt="PromptPay QR Code" class="w-full h-full object-contain hidden" />
+            <!-- Default Crisp SVG QR Placeholder -->
+            <div id="pub-qr-fallback" class="w-full h-full flex flex-col items-center justify-center text-princess-400">
+              <svg class="w-32 h-32" viewBox="0 0 120 120" fill="none">
+                <rect x="8" y="8" width="32" height="32" rx="4" stroke="#f55c96" stroke-width="5"/>
+                <rect x="18" y="18" width="12" height="12" rx="2" fill="#f55c96"/>
+                <rect x="80" y="8" width="32" height="32" rx="4" stroke="#f55c96" stroke-width="5"/>
+                <rect x="90" y="18" width="12" height="12" rx="2" fill="#f55c96"/>
+                <rect x="8" y="80" width="32" height="32" rx="4" stroke="#f55c96" stroke-width="5"/>
+                <rect x="18" y="90" width="12" height="12" rx="2" fill="#f55c96"/>
+                <rect x="52" y="12" width="8" height="8" rx="1" fill="#d4af37"/>
+                <rect x="52" y="28" width="8" height="8" rx="1" fill="#f55c96"/>
+                <rect x="64" y="20" width="8" height="8" rx="1" fill="#f55c96"/>
+                <rect x="50" y="50" width="20" height="20" rx="5" fill="#ffd6e7" stroke="#d4af37" stroke-width="2"/>
+                <path d="M60 55l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" fill="#f55c96"/>
+                <rect x="80" y="52" width="10" height="10" rx="2" fill="#f55c96"/>
+                <rect x="98" y="52" width="10" height="10" rx="2" fill="#d4af37"/>
+                <rect x="80" y="80" width="12" height="12" rx="2" fill="#f55c96"/>
+                <rect x="98" y="80" width="12" height="12" rx="2" fill="#f55c96"/>
+                <rect x="88" y="98" width="12" height="12" rx="2" fill="#d4af37"/>
+                <rect x="52" y="84" width="10" height="10" rx="2" fill="#f55c96"/>
+                <rect x="52" y="100" width="10" height="10" rx="2" fill="#d4af37"/>
+              </svg>
+              <span class="text-[10px] text-[#9b7282] mt-1">อัปโหลดรูป QR ได้ในหน้าแอดมิน</span>
+            </div>
+          </div>
+                   <div id="pub-qr-name" class="text-xs font-medium text-[#7a5262]">ชื่อบัญชี: น.ส. พริ้นเซส พิงค์</div>
+
+          <button type="button" id="download-qr-btn" class="btn-gold px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>บันทึกรูป QR Code</span>
+          </button>
+        </div>
+
+        <!-- Slip Memo / Note Copy Box -->
+        <div class="rounded-2xl bg-champagne-100/70 border border-champagne-200 p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-champagne-500">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>บันทึกช่วยจำแนบสลิป</span>
+            </div>
+            <button type="button" data-copy-target="memo" class="copy-pay-btn px-3 py-1 rounded-full bg-white border border-champagne-300 text-xs font-semibold text-champagne-500 hover:bg-champagne-100 active:scale-95 transition flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+              <span>คัดลอกข้อความ</span>
+            </button>
+          </div>
+          <p id="pub-slip-memo" class="text-xs text-[#694955] bg-white/80 rounded-xl px-3 py-2 border border-champagne-200/80 leading-relaxed">
+            ชำระค่าสินค้า ร้าน Princess Pink (ชื่อไลน์: ...)
+          </p>
+        </div>
+      </section>
+
+      <div class="lace-divider"></div>
+
+      <!-- 4. CUSTOMER REVIEWS SECTION -->
+      <section id="reviews-section" class="princess-card p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-princess-100 border border-princess-200 flex items-center justify-center text-princess-500">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8-5.1-4.7 6.9-.8L12 2z"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="font-display font-bold text-lg text-princess-700 leading-tight">รีวิวจากลูกค้าที่น่ารัก</h2>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <div id="pub-avg-stars" class="flex items-center gap-0.5"></div>
+                <span id="pub-avg-rating" class="text-xs font-bold text-princess-600">5.0</span>
+                <span class="text-[11px] text-[#9b7282]">(<span id="pub-review-count">0</span> รีวิว)</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="open-review-modal-btn" class="btn-glossy px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            <span>เขียนรีวิว</span>
+          </button>
+        </div>
+
+        <!-- Reviews Feed -->
+        <div id="pub-reviews-feed" class="flex flex-col gap-3"></div>
+      </section>
+          <!-- Footer -->
+      <footer class="text-center text-[11px] text-[#a67c8c] py-3 flex flex-col items-center gap-1">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-champagne-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/>
+          </svg>
+          <span id="pub-footer-text">ขอบคุณที่อุดหนุนร้าน Princess Pink ค่ะ</span>
+          <svg class="w-3.5 h-3.5 text-champagne-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/>
+          </svg>
+        </div>
+        <a href="#/admin" class="underline decoration-princess-200 underline-offset-2 hover:text-princess-600">เข้าสู่ระบบจัดการหลังบ้าน</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== FLOATING MUSIC PLAYER PILL ==================== -->
+  <div id="music-widget" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-sm">
+    <div class="princess-card px-3 py-2 flex items-center gap-2.5 shadow-lg border-princess-300/80">
+      <!-- Spinning Disc SVG -->
+      <div id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-br from-princess-200 to-champagne-200 border border-white flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-princess-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <!-- Track Info -->
+      <div class="min-w-0 flex-1">
+        <div id="music-track-title" class="text-xs font-semibold text-princess-700 truncate">Royal Music Box Melody</div>
+        <div class="flex items-center gap-2 mt-0.5">
+          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.4"
+            class="w-full h-1.5 bg-princess-100 rounded-lg appearance-none cursor-pointer accent-princess-500" />
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="music-prev-btn" type="button" title="เพลงก่อนหน้า" class="p-1.5 rounded-full hover:bg-princess-100 text-princess-600 active:scale-90 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="music-play-btn" type="button" title="เล่นหรือหยุดเพลง" class="w-8 h-8 rounded-full btn-glossy flex items-center justify-center">
+          <svg id="music-play-icon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="music-next-btn" type="button" title="เพลงถัดไป" class="p-1.5 rounded-full hover:bg-princess-100 text-princess-600 active:scale-90 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button id="music-mute-btn" type="button" title="ปิดหรือเปิดเสียง" class="p-1.5 rounded-full hover:bg-princess-100 text-princess-600 active:scale-90 transition">
+          <svg id="music-mute-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>  <!-- ==================== WRITE REVIEW MODAL ==================== -->
+  <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="princess-card w-full max-w-md max-h-[90vh] overflow-y-auto p-5 relative">
+      <button type="button" id="close-review-modal-btn" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-princess-50 hover:bg-princess-100 text-princess-600 flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <h3 class="font-display font-bold text-lg text-princess-700">เขียนรีวิวให้ร้านเรา</h3>
+      <p class="text-xs text-[#9b7282] mt-0.5">ขอบคุณทุกคำติชมเลยนะคะ</p>
+
+      <form id="review-form" class="mt-4 flex flex-col gap-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-princess-700 mb-1">ชื่อเล่นลูกค้า</label>
+          <input id="rev-nickname" type="text" required maxlength="40" placeholder="เช่น น้องมินนี่" class="pp-input" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-princess-700 mb-1">ให้คะแนนความน่ารัก</label>
+          <div id="rev-star-selector" class="flex items-center gap-1.5"></div>
+          <input id="rev-rating" type="hidden" value="5" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-princess-700 mb-1">เลือกสติกเกอร์ความรู้สึก</label>
+          <div id="rev-mood-picker" class="flex items-center gap-2 flex-wrap"></div>
+          <input id="rev-mood" type="hidden" value="crown" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-princess-700 mb-1">ข้อความรีวิว</label>
+          <textarea id="rev-content" required rows="3" maxlength="400" placeholder="เล่าความประทับใจได้เลยค่ะ..." class="pp-input resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-princess-700 mb-1">แนบรูปภาพรีวิว (ไม่บังคับ)</label>
+          <input id="rev-image-file" type="file" accept="image/*" class="text-xs text-[#7a5262] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-princess-100 file:text-princess-700 hover:file:bg-princess-200" />
+          <div id="rev-image-preview-wrap" class="hidden mt-2 relative w-24 h-24 rounded-xl overflow-hidden border border-princess-200">
+            <img id="rev-image-preview" src="" alt="ตัวอย่างรูปภาพรีวิว" class="w-full h-full object-cover" />
+            <button type="button" id="rev-clear-image" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 text-white text-[10px] flex items-center justify-center">x</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-glossy py-3 rounded-2xl text-sm font-semibold mt-1">
+          ส่งรีวิวความน่ารัก
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN BACKEND VIEW (#/admin) ==================== -->
+  <div id="admin-view" class="hidden relative z-30 min-h-screen bg-gradient-to-b from-[#fff5f8] to-[#ffebf2] pb-20">
+    <!-- Admin Top Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-princess-200 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-princess-400 to-princess-500 flex items-center justify-center text-white shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9H3zm0 2h18v2H3v-2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-base text-princess-700 leading-tight">ระบบหลังบ้าน Princess Pink</h1>
+            <div class="flex items-center gap-1.5 text-[11px] text-[#8a6070]">
+              <span id="admin-conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="admin-conn-label">โหมดทดลองในเครื่อง (LocalStorage)</span>
+            </div>
+          </div>
+        </div>
+                <div class="flex items-center gap-2">
+          <a href="#/" class="px-3 py-1.5 rounded-full bg-princess-50 border border-princess-200 text-xs font-semibold text-princess-600 hover:bg-princess-100 transition">
+            ดูหน้าร้าน
+          </a>
+          <button id="admin-logout-btn" type="button" class="hidden px-3 py-1.5 rounded-full bg-white border border-princess-200 text-xs font-semibold text-[#7a5262] hover:bg-princess-50 transition">
+            ออกจากระบบ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Login Gate -->
+    <div id="admin-login-screen" class="max-w-md mx-auto px-4 pt-10">
+      <div class="princess-card p-6 flex flex-col gap-4">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-princess-100 border border-princess-200 flex items-center justify-center text-princess-500 mb-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <h2 class="font-display font-bold text-xl text-princess-700">เข้าสู่ระบบจัดการร้าน</h2>
+          <p class="text-xs text-[#9b7282] mt-1">เข้าสู่ระบบด้วย Supabase Auth หรือเลือกเข้าโหมดสาธิตในเครื่อง</p>
+        </div>
+
+        <form id="admin-login-form" class="flex flex-col gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">อีเมลแอดมิน (Supabase Auth)</label>
+            <input id="login-email" type="email" placeholder="admin@example.com" class="pp-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">รหัสผ่าน</label>
+            <input id="login-password" type="password" placeholder="••••••••" class="pp-input" />
+          </div>
+          <button type="submit" class="btn-glossy py-2.5 rounded-2xl text-sm font-semibold">
+            เข้าสู่ระบบด้วย Supabase
+          </button>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-princess-200"></div>
+          <span class="shrink mx-3 text-[11px] text-[#9b7282]">หรือ</span>
+          <div class="flex-grow border-t border-princess-200"></div>
+        </div>
+
+        <button id="admin-demo-enter-btn" type="button" class="btn-gold py-2.5 rounded-2xl text-xs font-semibold">
+          เข้าโหมดทดลอง (แก้ไขได้ทันทีในเครื่อง)
+        </button>
+      </div>
+    </div>    <!-- Admin Dashboard Workspace -->
+    <div id="admin-workspace" class="hidden max-w-5xl mx-auto px-4 pt-5 flex flex-col gap-5">
+      <!-- Tabs -->
+      <nav class="flex flex-wrap gap-2">
+        <button type="button" data-admin-tab="profile" class="admin-tab-btn admin-tab-active px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">1. โปรไฟล์ กรอบ & ธีม</button>
+        <button type="button" data-admin-tab="effects" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">2. เพลง & เอฟเฟกต์</button>
+        <button type="button" data-admin-tab="payment" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">3. ช่องทางชำระเงิน</button>
+        <button type="button" data-admin-tab="links" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">4. จัดการลิงก์</button>
+        <button type="button" data-admin-tab="reviews" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">5. จัดการรีวิว</button>
+        <button type="button" data-admin-tab="supabase" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-semibold bg-white border border-princess-200 text-princess-700 transition">6. ตั้งค่า Supabase & SQL</button>
+      </nav>
+
+      <!-- TAB 1: Profile, Frames & Theme -->
+      <section id="tab-profile" class="admin-tab-panel princess-card p-5 flex flex-col gap-4">
+        <h2 class="font-display font-bold text-lg text-princess-700">ข้อมูลร้านค้า กรอบโปรไฟล์ และธีมสี</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ชื่อร้าน</label>
+            <input id="adm-shop-name" type="text" class="pp-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ข้อความสถานะร้าน</label>
+            <input id="adm-status-text" type="text" class="pp-input" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-princess-700 mb-1">คำอธิบายร้าน (Bio)</label>
+            <textarea id="adm-shop-bio" rows="2" class="pp-input"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ลิงก์รูปภาพปก (Cover URL)</label>
+            <input id="adm-cover-url" type="url" placeholder="https://..." class="pp-input" />
+            <input id="adm-cover-file" type="file" accept="image/*" class="mt-1.5 text-[11px] text-[#7a5262]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ลิงก์รูปโปรไฟล์ (Avatar URL)</label>
+            <input id="adm-avatar-url" type="url" placeholder="https://..." class="pp-input" />
+            <input id="adm-avatar-file" type="file" accept="image/*" class="mt-1.5 text-[11px] text-[#7a5262]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">เลือกลายกรอบโปรไฟล์สำเร็จรูป (SVG)</label>
+            <select id="adm-frame-preset" class="pp-input">
+              <option value="tiara">มงกุฎเจ้าหญิงสีทอง (Gold Tiara)</option>
+              <option value="ribbon">โบว์ชมพูแชมเปญ (Rose Ribbon)</option>
+              <option value="lace">ลูกไม้ไข่มุก (Pearl Lace)</option>
+              <option value="custom">ใช้ลิงก์กรอบ PNG ของตัวเอง</option>
+              <option value="none">ไม่ใส่กรอบ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ลิงก์กรอบโปรไฟล์ PNG (ถ้าเลือกแบบกำหนดเอง)</label>
+            <input id="adm-frame-url" type="url" placeholder="https://.../frame.png" class="pp-input" />
+            <input id="adm-frame-file" type="file" accept="image/png,image/*" class="mt-1.5 text-[11px] text-[#7a5262]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">โทนสีเน้น (Accent Theme)</label>
+            <select id="adm-theme-accent" class="pp-input">
+              <option value="rose">Princess Rose Pink (ชมพูหวาน)</option>
+              <option value="blush">Blush Peach Pink (ชมพูพีชละมุน)</option>
+              <option value="lavender">Royal Lavender Pink (ชมพูลาเวนเดอร์)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ข้อความท้ายเว็บ</label>
+            <input id="adm-footer-text" type="text" class="pp-input" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" id="save-profile-btn" class="btn-glossy px-6 py-2.5 rounded-2xl text-sm font-semibold">บันทึกข้อมูลโปรไฟล์</button>
+        </div>
+      </section>     <!-- TAB 2: Effects & Music Manager -->
+      <section id="tab-effects" class="admin-tab-panel hidden princess-card p-5 flex flex-col gap-5">
+        <h2 class="font-display font-bold text-lg text-princess-700">จัดการเพลงพื้นหลัง และเอฟเฟกต์</h2>
+
+        <!-- Effects Settings -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-princess-50/60 p-4 rounded-2xl border border-princess-200">
+          <div class="flex flex-col gap-2">
+            <label class="flex items-center gap-2 text-sm font-semibold text-princess-700 cursor-pointer">
+              <input id="adm-falling-enabled" type="checkbox" class="w-4 h-4 accent-princess-500" />
+              <span>เปิดเอฟเฟกต์ของโปรยปราย (Falling Effect)</span>
+            </label>
+            <label class="block text-xs text-[#7a5262]">ลิงก์รูป PNG ของโปรยปราย (บรรทัดละ 1 URL ถ้าเว้นว่างจะใช้ลาย SVG ของระบบ)</label>
+            <textarea id="adm-falling-urls" rows="3" placeholder="https://.../petal.png" class="pp-input text-xs"></textarea>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="flex items-center gap-2 text-sm font-semibold text-princess-700 cursor-pointer">
+              <input id="adm-burst-enabled" type="checkbox" class="w-4 h-4 accent-princess-500" />
+              <span>เปิดเอฟเฟกต์กดแล้วเด้ง (Click Burst)</span>
+            </label>
+            <label class="block text-xs text-[#7a5262]">ลิงก์รูป PNG สติกเกอร์เด้ง (บรรทัดละ 1 URL ถ้าเว้นว่างจะใช้ลาย SVG)</label>
+            <textarea id="adm-burst-urls" rows="3" placeholder="https://.../heart.png" class="pp-input text-xs"></textarea>
+          </div>
+          <div class="md:col-span-2 flex justify-end">
+            <button type="button" id="save-effects-btn" class="btn-glossy px-5 py-2 rounded-2xl text-xs font-semibold">บันทึกการตั้งค่าเอฟเฟกต์</button>
+          </div>
+        </div>
+
+        <!-- Music Playlist -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-princess-700">เพลย์ลิสต์เพลงพื้นหลัง</h3>
+            <button type="button" id="add-track-btn" class="btn-gold px-3.5 py-1.5 rounded-full text-xs font-semibold">+ เพิ่มเพลง</button>
+          </div>
+          <p class="text-[11px] text-[#8a6070]">หากไม่ระบุ URL ไฟล์เสียง MP3 ระบบจะเล่นเสียงกล่องดนตรี (Music Box) อัตโนมัติค่ะ</p>
+          <div id="adm-tracks-list" class="flex flex-col gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Payment Manager -->
+      <section id="tab-payment" class="admin-tab-panel hidden princess-card p-5 flex flex-col gap-4">
+        <h2 class="font-display font-bold text-lg text-princess-700">จัดการช่องทางชำระเงิน</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-[#f2fcf5] border border-[#bce9cb] flex flex-col gap-2.5">
+            <div class="text-xs font-bold text-[#138f2d]">ธนาคารกสิกรไทย (KBANK)</div>
+            <input id="adm-kbank-number" type="text" placeholder="เลขที่บัญชี" class="pp-input" />
+            <input id="adm-kbank-name" type="text" placeholder="ชื่อบัญชี" class="pp-input" />
+          </div>
+          <div class="p-4 rounded-2xl bg-[#fff7f0] border border-[#ffd2ad] flex flex-col gap-2.5">
+            <div class="text-xs font-bold text-[#e65c00]">TrueMoney Wallet</div>
+            <input id="adm-wallet-number" type="text" placeholder="เบอร์วอลเล็ต" class="pp-input" />
+            <input id="adm-wallet-name" type="text" placeholder="ชื่อบัญชีวอลเล็ต" class="pp-input" />
+          </div>
+          <div class="md:col-span-2 p-4 rounded-2xl bg-princess-50 border border-princess-200 flex flex-col gap-2.5">
+            <div class="text-xs font-bold text-princess-700">PromptPay QR Code</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">ลิงก์รูปภาพ QR Code (URL)</label>
+                <input id="adm-qr-url" type="url" placeholder="https://.../qr.png" class="pp-input" />
+                <input id="adm-qr-file" type="file" accept="image/*" class="mt-1.5 text-[11px] text-[#7a5262]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">ชื่อบัญชีที่แสดงใต้ QR</label>
+                <input id="adm-qr-name" type="text" placeholder="ชื่อบัญชี: ..." class="pp-input" />
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-princess-700 mb-1">ข้อความบันทึกช่วยจำแนบสลิป (Slip Memo Copy Text)</label>
+            <textarea id="adm-slip-memo" rows="2" class="pp-input"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" id="save-payment-btn" class="btn-glossy px-6 py-2.5 rounded-2xl text-sm font-semibold">บันทึกข้อมูลการชำระเงิน</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: Links Manager -->
+      <section id="tab-links" class="admin-tab-panel hidden princess-card p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display font-bold text-lg text-princess-700">จัดการลิงก์ติดต่อ & ปุ่ม LINE</h2>
+          <button type="button" id="add-link-btn" class="btn-gold px-3.5 py-1.5 rounded-full text-xs font-semibold">+ เพิ่มลิงก์ใหม่</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#f2fcf5] border border-[#bce9cb] grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#10b954] mb-1">ลิงก์ LINE สั่งซื้อ / ติดต่อหลัก</label>
+            <input id="adm-line-url" type="url" placeholder="https://line.me/ti/p/~..." class="pp-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#10b954] mb-1">คำอธิบายสั้นใต้ปุ่ม LINE</label>
+            <input id="adm-line-subtitle" type="text" class="pp-input" />
+          </div>
+        </div>
+        <div id="adm-links-list" class="flex flex-col gap-2.5"></div>
+        <div class="flex justify-end">
+          <button type="button" id="save-links-btn" class="btn-glossy px-6 py-2.5 rounded-2xl text-sm font-semibold">บันทึกลิงก์ทั้งหมด</button>
+        </div>
+      </section>
+
+      <!-- TAB 5: Reviews Moderation -->
+      <section id="tab-reviews" class="admin-tab-panel hidden princess-card p-5 flex flex-col gap-4">
+        <h2 class="font-display font-bold text-lg text-princess-700">ตรวจสอบและจัดการรีวิวลูกค้า</h2>
+        <div id="adm-reviews-list" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- TAB 6: Supabase Setup & SQL -->
+      <section id="tab-supabase" class="admin-tab-panel hidden princess-card p-5 flex flex-col gap-4">
+        <h2 class="font-display font-bold text-lg text-princess-700">เชื่อมต่อ Supabase & คัดลอกคำสั่ง SQL</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">Supabase Project URL</label>
+            <input id="adm-sb-url" type="url" placeholder="https://xxxxx.supabase.co" class="pp-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-princess-700 mb-1">Supabase Anon Public Key</label>
+            <input id="adm-sb-key" type="text" placeholder="eyJhbGciOi..." class="pp-input" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="save-sb-config-btn" class="btn-glossy px-5 py-2 rounded-2xl text-xs font-semibold">บันทึกและเชื่อมต่อ Supabase</button>
+          <button type="button" id="disconnect-sb-btn" class="px-4 py-2 rounded-2xl bg-white border border-princess-200 text-xs font-semibold text-[#7a5262]">ตัดการเชื่อมต่อ (ใช้ LocalStorage)</button>
+        </div>
+
+        <div class="mt-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-princess-700">SQL Schema สำหรับสร้างตารางทั้ง 5 ตารางใน Supabase</label>
+            <button type="button" id="copy-sql-btn" class="btn-gold px-3 py-1 rounded-full text-xs font-semibold">คัดลอก SQL</button>
+          </div>          <pre id="sql-schema-block" class="bg-[#2f1e26] text-[#ffeaf2] text-[11px] p-4 rounded-2xl overflow-x-auto leading-relaxed max-h-80">-- Princess Pink Link-in-Bio Schema for Supabase
+create table if not exists public.site_settings (
+  id int primary key default 1,
+  shop_name text,
+  shop_bio text,
+  status_text text,
+  footer_text text,
+  cover_url text,
+  avatar_url text,
+  frame_preset text default 'tiara',
+  frame_url text,
+  theme_accent text default 'rose',
+  line_url text,
+  line_subtitle text,
+  falling_enabled boolean default true,
+  falling_urls text default '',
+  burst_enabled boolean default true,
+  burst_urls text default '',
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.payment_settings (
+  id int primary key default 1,
+  kbank_number text,
+  kbank_name text,
+  wallet_number text,
+  wallet_name text,
+  qr_url text,
+  qr_name text,
+  slip_memo text,
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.contact_links (
+  id text primary key,
+  title text not null,
+  subtitle text default '',
+  url text not null,
+  icon_url text default '',
+  icon_preset text default 'heart',
+  sort_order int default 0,
+  is_visible boolean default true
+);
+
+create table if not exists public.music_tracks (
+  id text primary key,
+  title text not null,
+  audio_url text default '',
+  sort_order int default 0
+);
+
+create table if not exists public.reviews (
+  id text primary key,
+  nickname text not null,
+  rating int not null check (rating between 1 and 5),
+  content text not null,
+  mood text default 'crown',
+  image_url text default '',
+  is_approved boolean default true,
+  is_pinned boolean default false,
+  created_at timestamptz default now()
+);
+
+-- Enable Row Level Security (RLS) with public read & authenticated write
+alter table public.site_settings enable row level security;
+alter table public.payment_settings enable row level security;
+alter table public.contact_links enable row level security;
+alter table public.music_tracks enable row level security;
+alter table public.reviews enable row level security;
+
+create policy "Public read site_settings" on public.site_settings for select using (true);
+create policy "Auth write site_settings" on public.site_settings for all using (auth.role() = 'authenticated');
+
+create policy "Public read payment_settings" on public.payment_settings for select using (true);
+create policy "Auth write payment_settings" on public.payment_settings for all using (auth.role() = 'authenticated');
+
+create policy "Public read contact_links" on public.contact_links for select using (true);
+create policy "Auth write contact_links" on public.contact_links for all using (auth.role() = 'authenticated');
+
+create policy "Public read music_tracks" on public.music_tracks for select using (true);
+create policy "Auth write music_tracks" on public.music_tracks for all using (auth.role() = 'authenticated');
+
+create policy "Public read approved reviews" on public.reviews for select using (is_approved = true or auth.role() = 'authenticated');
+create policy "Public insert reviews" on public.reviews for insert with check (true);
+create policy "Auth manage reviews" on public.reviews for all using (auth.role() = 'authenticated');</pre>
+        </div>
+      </section>
+    </div>
+  </div>  <!-- Hidden HTML5 Audio Element -->
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <script>
+    /* =========================================================================
+       PRINCESS PINK LINK-IN-BIO + ADMIN BACKEND
+       Strict Zero Native Emojis Policy: all graphics are custom inline SVGs
+       or external/uploaded PNG URLs.
+       ========================================================================= */
+
+    const STORAGE_KEY = 'princess_pink_app_state_v1';
+    const SB_CONFIG_KEY = 'princess_pink_supabase_config_v1';
+
+    // Theme Palettes
+    const THEMES = {
+      rose:     { bg1: '#fff5f8', bg2: '#ffeaf2', accent: '#f55c96', soft: '#ffd6e7' },
+      blush:    { bg1: '#fff6f3', bg2: '#ffebe4', accent: '#f2787d', soft: '#ffd8d0' },
+      lavender: { bg1: '#fbf5ff', bg2: '#f3e7ff', accent: '#c96dd8', soft: '#ebd0ff' }
+    };
+
+    // Custom Inline SVG Library (Zero native emojis)
+    const SVG_ICONS = {
+      crown: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M3 17l2-9 5 4 2-7 2 7 5-4 2 9H3zm0 2h18v2H3v-2z"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+      sparkle: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg>`,
+      ribbon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><path d="M12 12c-3-4-8-5-9-1s3 5 9 1zm0 0c3-4 8-5 9-1s-3 5-9 1z" fill="currentColor" fill-opacity="0.3"/><path d="M10 13l-3 8 5-3 5 3-3-8"/></svg>`,
+      petal: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 3c4 0 7 4.5 7 9.5S15 21 12 21s-7-3.5-7-8.5S8 3 12 3z" opacity="0.85"/></svg>`,
+      bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>`,
+      camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="8.5" r="1" fill="currentColor"/></svg>`,
+      chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8v.5z"/></svg>`,
+      pin: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M16 3H8v2l2 2v5l-3 3v2h4v4l1 1 1-1v-4h4v-2l-3-3V7l2-2V3z"/></svg>`,
+      starFull: `<svg viewBox="0 0 24 24" fill="#d4af37" class="w-full h-full"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8-5.1-4.7 6.9-.8L12 2z"/></svg>`,
+      starEmpty: `<svg viewBox="0 0 24 24" fill="#f3e5c3" stroke="#e8c77b" stroke-width="1.2" class="w-full h-full"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8-5.1-4.7 6.9-.8L12 2z"/></svg>`,
+      soundOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>`,
+      soundOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+    };
+
+    // Custom SVG Profile Frame Presets
+    const FRAME_PRESETS = {
+      tiara: `<svg viewBox="0 0 140 140" class="w-full h-full">
+        <circle cx="70" cy="74" r="52" fill="none" stroke="#e8c77b" stroke-width="3.5"/>
+        <circle cx="70" cy="74" r="56" fill="none" stroke="#ffb3d1" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path d="M48 28L54 12L63 22L70 8L77 22L86 12L92 28H48Z" fill="#ffd6e7" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="70" cy="7" r="2.8" fill="#f55c96"/>
+        <circle cx="24" cy="52" r="3" fill="#e8c77b"/>
+        <circle cx="116" cy="52" r="3" fill="#e8c77b"/>
+      </svg>`,
+      ribbon: `<svg viewBox="0 0 140 140" class="w-full h-full">
+        <circle cx="70" cy="72" r="53" fill="none" stroke="#ff85b3" stroke-width="3.5"/>
+        <circle cx="70" cy="72" r="57" fill="none" stroke="#e8c77b" stroke-width="1.5"/>
+        <path d="M70 122c-12-8-22-4-20 4s14 6 20-4zm0 0c12-8 22-4 20 4s-14 6-20-4z" fill="#ff85b3" stroke="#d93875" stroke-width="1.5"/>
+        <circle cx="70" cy="122" r="5" fill="#ffd6e7" stroke="#d4af37" stroke-width="1.5"/>
+      </svg>`,
+      lace: `<svg viewBox="0 0 140 140" class="w-full h-full">
+        <circle cx="70" cy="70" r="55" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <circle cx="70" cy="70" r="52" fill="none" stroke="#f55c96" stroke-width="2"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8c77b" stroke-width="1.5"/>
+      </svg>`
+    };
+
+    // Default Seed Data (Friendly Thai, zero native emojis)
+    const DEFAULT_STATE = {
+      site_settings: {
+        shop_name: 'Princess Pink Shop',
+        shop_bio: 'ร้านค้าออนไลน์สุดคิ้วท์ แพ็กแน่น ส่งไว ตอบแชทใจดี พร้อมส่งทุกวันค่ะ',
+        status_text: 'เปิดรับออเดอร์ปกติ',
+        footer_text: 'ขอบคุณที่อุดหนุนร้าน Princess Pink ค่ะ',
+        cover_url: '',
+        avatar_url: '',
+        frame_preset: 'tiara',
+        frame_url: '',
+        theme_accent: 'rose',
+        line_url: 'https://line.me/',
+        line_subtitle: 'กดแอดไลน์เพื่อสอบถามหรือแจ้งสลิปได้เลย',
+        falling_enabled: true,
+        falling_urls: '',
+        burst_enabled: true,
+        burst_urls: ''
+      },
+      payment_settings: {
+        kbank_number: '012-3-45678-9',
+        kbank_name: 'น.ส. พริ้นเซส พิงค์',
+        wallet_number: '081-234-5678',
+        wallet_name: 'น.ส. พริ้นเซส พิงค์',
+        qr_url: '',
+        qr_name: 'ชื่อบัญชี: น.ส. พริ้นเซส พิงค์',
+        slip_memo: 'ชำระค่าสินค้า ร้าน Princess Pink (ชื่อไลน์: กรุณาระบุ)'
+      },
+      contact_links: [
+        { id: 'lnk-1', title: 'Instagram ร้านค้า', subtitle: 'อัปเดตสินค้าใหม่และโปรโมชันทุกวัน', url: 'https://instagram.com/', icon_url: '', icon_preset: 'camera', sort_order: 1, is_visible: true },
+        { id: 'lnk-2', title: 'Shopee / ร้านค้าหลัก', subtitle: 'กดสั่งซื้อผ่านตะกร้าและเก็บโค้ดส่งฟรี', url: 'https://shopee.co.th/', icon_url: '', icon_preset: 'bag', sort_order: 2, is_visible: true },
+        { id: 'lnk-3', title: 'กลุ่มแจ้งอัปเดตสินค้า', subtitle: 'เข้ากลุ่มเพื่อรับข่าวสารรอบส่งก่อนใคร', url: 'https://line.me/', icon_url: '', icon_preset: 'chat', sort_order: 3, is_visible: true }
+      ],
+      music_tracks: [
+        { id: 'trk-1', title: 'Royal Music Box Melody', audio_url: '', sort_order: 1 },
+        { id: 'trk-2', title: 'Soft Princess Waltz', audio_url: '', sort_order: 2 }
+      ],
+      reviews: [
+        {
+          id: 'rev-1',
+          nickname: 'น้องมิ้นท์',
+          rating: 5,
+          content: 'แพ็กของน่ารักมากๆ กลิ่นหอมละมุน ส่งไวสุดๆ ประทับใจตั้งแต่เปิดกล่องเลยค่ะ กลับมาสั่งซ้ำแน่นอน',
+          mood: 'crown',
+          image_url: '',
+          is_approved: true,
+          is_pinned: true,
+          created_at: new Date(Date.now() - 86400000 * 2).toISOString()
+        },
+        {
+          id: 'rev-2',
+          nickname: 'คุณแพรวา',
+          rating: 5,
+          content: 'แม่ค้าตอบแชทไวและใจดีมากค่ะ โอนง่าย มีปุ่มคัดลอกเลขบัญชีสะดวกสุดๆ แนะนำร้านนี้เลย',
+          mood: 'heart',
+          image_url: '',
+          is_approved: true,
+          is_pinned: false,
+          created_at: new Date(Date.now() - 86400000 * 5).toISOString()
+        }
+      ]
+    };
+        // App Runtime State
+    let appState = loadLocalState();
+    let supabaseClient = null;
+    let isSupabaseConnected = false;
+    let sfxEnabled = true;
+    let currentTrackIdx = 0;
+    let isMusicPlaying = false;
+    let musicBoxTimer = null;
+    let audioCtx = null;
+    let pendingReviewImageData = '';
+
+    // ---------- Local Storage Helpers ----------
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          site_settings: { ...DEFAULT_STATE.site_settings, ...(parsed.site_settings || {}) },
+          payment_settings: { ...DEFAULT_STATE.payment_settings, ...(parsed.payment_settings || {}) },
+          contact_links: Array.isArray(parsed.contact_links) ? parsed.contact_links : structuredClone(DEFAULT_STATE.contact_links),
+          music_tracks: Array.isArray(parsed.music_tracks) ? parsed.music_tracks : structuredClone(DEFAULT_STATE.music_tracks),
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : structuredClone(DEFAULT_STATE.reviews)
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('พื้นที่จัดเก็บในเครื่องเต็ม ลองลดขนาดรูปภาพนะคะ', 'warn');
+      }
+    }
+
+    // ---------- Supabase Integration ----------
+    function initSupabaseFromStorage() {
+      try {
+        const raw = localStorage.getItem(SB_CONFIG_KEY);
+        if (!raw) return;
+        const { url, key } = JSON.parse(raw);
+        if (url && key && window.supabase) {
+          supabaseClient = window.supabase.createClient(url, key);
+          isSupabaseConnected = true;
+          document.getElementById('adm-sb-url').value = url;
+          document.getElementById('adm-sb-key').value = key;
+          updateConnectionBadge();
+          syncFromSupabase();
+        }
+      } catch (e) {
+        isSupabaseConnected = false;
+      }
+    }
+        function updateConnectionBadge() {
+      const dot = document.getElementById('admin-conn-dot');
+      const label = document.getElementById('admin-conn-label');
+      if (isSupabaseConnected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'เชื่อมต่อ Supabase แล้ว';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'โหมดทดลองในเครื่อง (LocalStorage)';
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const [siteRes, payRes, linksRes, tracksRes, revRes] = await Promise.all([
+          supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle(),
+          supabaseClient.from('payment_settings').select('*').eq('id', 1).maybeSingle(),
+          supabaseClient.from('contact_links').select('*').order('sort_order', { ascending: true }),
+          supabaseClient.from('music_tracks').select('*').order('sort_order', { ascending: true }),
+          supabaseClient.from('reviews').select('*').order('is_pinned', { ascending: false }).order('created_at', { ascending: false })
+        ]);
+        if (siteRes.data) appState.site_settings = { ...appState.site_settings, ...siteRes.data };
+        if (payRes.data) appState.payment_settings = { ...appState.payment_settings, ...payRes.data };
+        if (linksRes.data && linksRes.data.length) appState.contact_links = linksRes.data;
+        if (tracksRes.data && tracksRes.data.length) appState.music_tracks = tracksRes.data;
+        if (revRes.data) appState.reviews = revRes.data;
+        saveLocalState();
+        renderPublicView();
+        renderAdminForms();
+      } catch (err) {
+        console.warn('Supabase sync skipped:', err.message);
+      }
+    }
+
+    // ---------- Toast Notification (No alert/confirm) ----------
+    function showToast(message, type = 'pink') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const border = type === 'warn' ? 'border-amber-300' : 'border-princess-300';
+      el.className = `princess-card ${border} px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-princess-700 shadow-lg pointer-events-auto transition-all duration-300 translate-y-[-10px] opacity-0`;
+      el.innerHTML = `<span class="w-4 h-4 text-princess-500 shrink-0">${SVG_ICONS.sparkle}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-[-10px]', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-[-8px]');
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ---------- Clipboard Copy Helper ----------
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'คัดลอกเรียบร้อยแล้วค่ะ');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- Web Audio API: Chime & Music Box Fallback ----------
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }    function playClickChime() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freqs = [1046.5, 1318.5];
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + i * 0.04);
+        gain.gain.setValueAtTime(0.06, now + i * 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.04 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.04);
+        osc.stop(now + i * 0.04 + 0.26);
+      });
+    }
+
+    function startMusicBoxFallback() {
+      stopMusicBoxFallback();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
+      let step = 0;
+      const playNote = () => {
+        if (!isMusicPlaying) return;
+        const ctx = getAudioCtx();
+        const vol = parseFloat(document.getElementById('music-volume').value || '0.4') * 0.08;
+        if (ctx && !document.getElementById('bg-audio').muted && vol > 0) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(notes[step % notes.length], ctx.currentTime);
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.95);
+        }
+        step++;
+      };
+      playNote();
+      musicBoxTimer = setInterval(playNote, 620);
+    }
+
+    function stopMusicBoxFallback() {
+      if (musicBoxTimer) {
+        clearInterval(musicBoxTimer);
+        musicBoxTimer = null;
+      }
+    }
+
+    function updateMusicUI() {
+      const tracks = appState.music_tracks || [];
+      const track = tracks[currentTrackIdx] || { title: 'Royal Music Box Melody', audio_url: '' };
+      document.getElementById('music-track-title').textContent = track.title || 'Royal Music Box Melody';
+      const playIcon = document.getElementById('music-play-icon');
+      const disc = document.getElementById('music-disc');
+      if (isMusicPlaying) {
+        playIcon.innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
+        disc.classList.add('animate-spin');
+        disc.style.animationDuration = '6s';
+      } else {
+        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+        disc.classList.remove('animate-spin');
+      }
+    }
+
+    function togglePlayMusic() {
+      const audio = document.getElementById('bg-audio');
+      const tracks = appState.music_tracks || [];
+      const track = tracks[currentTrackIdx];
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        audio.pause();
+        stopMusicBoxFallback();
+      } else {
+        isMusicPlaying = true;
+        audio.volume = parseFloat(document.getElementById('music-volume').value || '0.4');
+        if (track && track.audio_url) {
+          stopMusicBoxFallback();
+          if (audio.src !== track.audio_url) audio.src = track.audio_url;
+          audio.play().catch(() => startMusicBoxFallback());
+        } else {
+          startMusicBoxFallback();
+        }
+      }
+      updateMusicUI();
+    }
+        // ---------- Falling Particles (SVG / PNG URLs) ----------
+    function renderFallingParticles() {
+      const layer = document.getElementById('falling-layer');
+      layer.innerHTML = '';
+      const s = appState.site_settings;
+      if (!s.falling_enabled) return;
+
+      const customUrls = (s.falling_urls || '').split('\n').map(u => u.trim()).filter(Boolean);
+      const svgPool = [
+        { svg: SVG_ICONS.petal, color: '#ffb3d1' },
+        { svg: SVG_ICONS.ribbon, color: '#f55c96' },
+        { svg: SVG_ICONS.sparkle, color: '#e8c77b' },
+        { svg: SVG_ICONS.heart, color: '#ff85b3' },
+        { svg: SVG_ICONS.crown, color: '#e8c77b' }
+      ];
+
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('div');
+        el.className = 'falling-item';
+        const size = 14 + Math.random() * 14;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 96}vw`;
+        el.style.animationDuration = `${8 + Math.random() * 9}s`;
+        el.style.animationDelay = `${-Math.random() * 10}s`;
+        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+        el.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 180)}deg`);
+
+        if (customUrls.length > 0) {
+          const url = customUrls[i % customUrls.length];
+          el.innerHTML = `<img src="${escapeHtml(url)}" alt="" class="w-full h-full object-contain"/>`;
+        } else {
+          const pick = svgPool[i % svgPool.length];
+          el.style.color = pick.color;
+          el.innerHTML = pick.svg;
+        }
+        layer.appendChild(el);
+      }
+    }
+
+    // ---------- Click Burst Effect (SVG / PNG URLs) ----------
+    function spawnBurst(x, y) {
+      if (!appState.site_settings.burst_enabled) return;
+      const layer = document.getElementById('burst-layer');
+      const customUrls = (appState.site_settings.burst_urls || '').split('\n').map(u => u.trim()).filter(Boolean);
+      const svgPool = [
+        { svg: SVG_ICONS.heart, color: '#f55c96' },
+        { svg: SVG_ICONS.sparkle, color: '#d4af37' },
+        { svg: SVG_ICONS.crown, color: '#e8c77b' },
+        { svg: SVG_ICONS.ribbon, color: '#ff85b3' }
+      ];
+
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-item';
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.5;
+        const dist = 36 + Math.random() * 44;
+        const size = 16 + Math.random() * 10;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+        el.style.setProperty('--tr', `${(Math.random() - 0.5) * 70}deg`);
+        if (customUrls.length > 0) {
+          el.innerHTML = `<img src="${escapeHtml(customUrls[i % customUrls.length])}" alt="" class="w-full h-full object-contain"/>`;
+        } else {
+          const pick = svgPool[i % svgPool.length];
+          el.style.color = pick.color;
+          el.innerHTML = pick.svg;
+        }
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+      }
+    }
+
+    // ---------- Render Stars Helper ----------
+    function renderStarsHTML(rating, sizeClass = 'w-3.5 h-3.5') {
+      const r = Math.round(rating);
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="${sizeClass} inline-block">${i <= r ? SVG_ICONS.starFull : SVG_ICONS.starEmpty}</span>`;
+      }
+      return html;
+    }   // ---------- Render Public Frontend ----------
+    function applyTheme(accentKey) {
+      const t = THEMES[accentKey] || THEMES.rose;
+      document.documentElement.style.setProperty('--pp-bg-1', t.bg1);
+      document.documentElement.style.setProperty('--pp-bg-2', t.bg2);
+      document.documentElement.style.setProperty('--pp-accent', t.accent);
+      document.documentElement.style.setProperty('--pp-accent-soft', t.soft);
+    }
+
+    function renderPublicView() {
+      const s = appState.site_settings;
+      const p = appState.payment_settings;
+      applyTheme(s.theme_accent);
+
+      // Cover
+      const coverImg = document.getElementById('pub-cover-img');
+      const coverFallback = document.getElementById('pub-cover-fallback');
+      if (s.cover_url) {
+        coverImg.src = s.cover_url;
+        coverImg.classList.remove('hidden');
+        coverFallback.classList.add('hidden');
+      } else {
+        coverImg.classList.add('hidden');
+        coverFallback.classList.remove('hidden');
+      }
+
+      // Avatar
+      const avImg = document.getElementById('pub-avatar-img');
+      const avFallback = document.getElementById('pub-avatar-fallback');
+      if (s.avatar_url) {
+        avImg.src = s.avatar_url;
+        avImg.classList.remove('hidden');
+        avFallback.classList.add('hidden');
+      } else {
+        avImg.classList.add('hidden');
+        avFallback.classList.remove('hidden');
+      }
+
+      // Profile Frame Overlay
+      const frameOverlay = document.getElementById('pub-frame-overlay');
+      if (s.frame_preset === 'custom' && s.frame_url) {
+        frameOverlay.innerHTML = `<img src="${escapeHtml(s.frame_url)}" alt="" class="w-full h-full object-contain"/>`;
+      } else if (s.frame_preset === 'none') {
+        frameOverlay.innerHTML = '';
+      } else {
+        frameOverlay.innerHTML = FRAME_PRESETS[s.frame_preset] || FRAME_PRESETS.tiara;
+      }
+
+      // Texts
+      document.getElementById('pub-shop-name').textContent = s.shop_name || 'Princess Pink Shop';
+      document.getElementById('pub-shop-bio').textContent = s.shop_bio || '';
+      document.getElementById('pub-status-text').textContent = s.status_text || 'เปิดรับออเดอร์ปกติ';
+      document.getElementById('pub-footer-text').textContent = s.footer_text || '';
+      document.getElementById('pub-line-cta').href = s.line_url || '#';
+      document.getElementById('pub-line-subtitle').textContent = s.line_subtitle || 'กดแอดไลน์เพื่อสอบถามหรือแจ้งสลิปได้เลย';
+
+      // Effect quick toggle icons
+      document.getElementById('falling-btn-icon').innerHTML = SVG_ICONS.petal;
+      document.getElementById('falling-btn-label').textContent = s.falling_enabled ? 'โปรยปราย: เปิด' : 'โปรยปราย: ปิด';
+      document.getElementById('sfx-btn-icon').innerHTML = sfxEnabled ? SVG_ICONS.soundOn : SVG_ICONS.soundOff;
+      document.getElementById('sfx-btn-label').textContent = sfxEnabled ? 'เสียงกด: เปิด' : 'เสียงกด: ปิด';
+
+      // Contact Links
+      const linksWrap = document.getElementById('pub-links-list');
+      const visibleLinks = (appState.contact_links || [])
+        .filter(l => l.is_visible !== false)
+        .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+      linksWrap.innerHTML = visibleLinks.map(l => {
+        const iconHtml = l.icon_url
+          ? `<img src="${escapeHtml(l.icon_url)}" alt="" class="w-6 h-6 object-contain"/>`
+          : `<span class="w-5 h-5 text-princess-500">${SVG_ICONS[l.icon_preset] || SVG_ICONS.heart}</span>`;
+        return `
+          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
+            class="princess-card px-4 py-3 flex items-center justify-between gap-3 hover:border-princess-300 active:scale-[0.99] transition group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-princess-50 border border-princess-200 flex items-center justify-center shrink-0">
+                ${iconHtml}
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-semibold text-sm text-princess-700 truncate">${escapeHtml(l.title)}</div>
+                ${l.subtitle ? `<div class="text-[11px] text-[#9b7282] truncate">${escapeHtml(l.subtitle)}</div>` : ''}
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-princess-300 group-hover:text-princess-500 group-hover:translate-x-0.5 transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        `;
+      }).join('');
+            // Payments
+      document.getElementById('pub-kbank-number').textContent = p.kbank_number || '-';
+      document.getElementById('pub-kbank-name').textContent = p.kbank_name || '-';
+      document.getElementById('pub-wallet-number').textContent = p.wallet_number || '-';
+      document.getElementById('pub-wallet-name').textContent = p.wallet_name || '-';
+      document.getElementById('pub-qr-name').textContent = p.qr_name || '';
+      document.getElementById('pub-slip-memo').textContent = p.slip_memo || '';
+
+      const qrImg = document.getElementById('pub-qr-img');
+      const qrFallback = document.getElementById('pub-qr-fallback');
+      if (p.qr_url) {
+        qrImg.src = p.qr_url;
+        qrImg.classList.remove('hidden');
+        qrFallback.classList.add('hidden');
+      } else {
+        qrImg.classList.add('hidden');
+        qrFallback.classList.remove('hidden');
+      }
+
+      // Reviews
+      const approved = (appState.reviews || [])
+        .filter(r => r.is_approved !== false)
+        .sort((a, b) => (b.is_pinned ? 1 : 0) - (a.is_pinned ? 1 : 0) || new Date(b.created_at) - new Date(a.created_at));
+      const count = approved.length;
+      const avg = count ? (approved.reduce((sum, r) => sum + Number(r.rating || 5), 0) / count) : 5;
+      document.getElementById('pub-hero-stars').innerHTML = renderStarsHTML(avg, 'w-3.5 h-3.5');
+      document.getElementById('pub-hero-rating-text').textContent = avg.toFixed(1);
+      document.getElementById('pub-hero-review-count').textContent = count;
+      document.getElementById('pub-avg-stars').innerHTML = renderStarsHTML(avg, 'w-3.5 h-3.5');
+      document.getElementById('pub-avg-rating').textContent = avg.toFixed(1);
+      document.getElementById('pub-review-count').textContent = count;
+
+      const feed = document.getElementById('pub-reviews-feed');
+      if (!count) {
+        feed.innerHTML = `<div class="text-center text-xs text-[#9b7282] py-6">ยังไม่มีรีวิว มารีวิวเป็นคนแรกได้เลยนะคะ</div>`;
+      } else {
+        feed.innerHTML = approved.map(r => {
+          const moodSvg = SVG_ICONS[r.mood] || SVG_ICONS.crown;
+          const dateStr = new Date(r.created_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+          return `
+            <article class="rounded-2xl bg-princess-50/60 border border-princess-200/80 p-3.5 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-white border border-princess-200 flex items-center justify-center text-princess-500 p-1.5 shrink-0">
+                    ${moodSvg}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-display font-semibold text-sm text-princess-700">${escapeHtml(r.nickname)}</span>
+                      ${r.is_pinned ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-champagne-100 border border-champagne-300 text-[9px] font-semibold text-champagne-500"><span class="w-2.5 h-2.5 inline-block">${SVG_ICONS.pin}</span>ปักหมุด</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 mt-0.5">${renderStarsHTML(r.rating, 'w-3 h-3')}</div>
+                  </div>
+                </div>
+                <span class="text-[10px] text-[#9b7282] shrink-0">${dateStr}</span>
+              </div>
+              <p class="text-xs text-[#5c3a47] leading-relaxed">${escapeHtml(r.content)}</p>
+              ${r.image_url ? `<img src="${escapeHtml(r.image_url)}" alt="รูปภาพรีวิว" class="w-28 h-28 object-cover rounded-xl border border-princess-200 mt-1"/>` : ''}
+            </article>
+          `;
+        }).join('');
+      }      renderFallingParticles();
+      updateMusicUI();
+    }
+
+    // ---------- Admin Rendering ----------
+    function renderAdminForms() {
+      const s = appState.site_settings;
+      const p = appState.payment_settings;
+      document.getElementById('adm-shop-name').value = s.shop_name || '';
+      document.getElementById('adm-status-text').value = s.status_text || '';
+      document.getElementById('adm-shop-bio').value = s.shop_bio || '';
+      document.getElementById('adm-cover-url').value = s.cover_url || '';
+      document.getElementById('adm-avatar-url').value = s.avatar_url || '';
+      document.getElementById('adm-frame-preset').value = s.frame_preset || 'tiara';
+      document.getElementById('adm-frame-url').value = s.frame_url || '';
+      document.getElementById('adm-theme-accent').value = s.theme_accent || 'rose';
+      document.getElementById('adm-footer-text').value = s.footer_text || '';
+
+      document.getElementById('adm-falling-enabled').checked = !!s.falling_enabled;
+      document.getElementById('adm-falling-urls').value = s.falling_urls || '';
+      document.getElementById('adm-burst-enabled').checked = !!s.burst_enabled;
+      document.getElementById('adm-burst-urls').value = s.burst_urls || '';
+
+      document.getElementById('adm-kbank-number').value = p.kbank_number || '';
+      document.getElementById('adm-kbank-name').value = p.kbank_name || '';
+      document.getElementById('adm-wallet-number').value = p.wallet_number || '';
+      document.getElementById('adm-wallet-name').value = p.wallet_name || '';
+      document.getElementById('adm-qr-url').value = p.qr_url || '';
+      document.getElementById('adm-qr-name').value = p.qr_name || '';
+      document.getElementById('adm-slip-memo').value = p.slip_memo || '';
+
+      document.getElementById('adm-line-url').value = s.line_url || '';
+      document.getElementById('adm-line-subtitle').value = s.line_subtitle || '';
+
+      renderAdminTracks();
+      renderAdminLinks();
+      renderAdminReviews();
+    }
+
+    function renderAdminTracks() {
+      const wrap = document.getElementById('adm-tracks-list');
+      wrap.innerHTML = (appState.music_tracks || []).map((t, idx) => `
+        <div class="p-3 rounded-2xl bg-princess-50/70 border border-princess-200 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+          <input type="text" data-trk-idx="${idx}" data-trk-field="title" value="${escapeHtml(t.title)}" placeholder="ชื่อเพลง" class="pp-input md:col-span-4 text-xs"/>
+          <input type="url" data-trk-idx="${idx}" data-trk-field="audio_url" value="${escapeHtml(t.audio_url || '')}" placeholder="URL ไฟล์เสียง MP3 (เว้นว่างได้)" class="pp-input md:col-span-6 text-xs"/>
+          <div class="md:col-span-2 flex justify-end gap-1.5">
+            <button type="button" data-del-trk="${idx}" class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-500 text-xs font-semibold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('input[data-trk-idx]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.trkIdx);
+          appState.music_tracks[i][inp.dataset.trkField] = inp.value;
+          saveLocalState();
+          updateMusicUI();
+        });
+      });
+      wrap.querySelectorAll('button[data-del-trk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.music_tracks.splice(Number(btn.dataset.delTrk), 1);
+          saveLocalState();
+          renderAdminTracks();
+          updateMusicUI();
+          showToast('ลบเพลงเรียบร้อยแล้วค่ะ');
+        });
+      });
+    }    function renderAdminLinks() {
+      const wrap = document.getElementById('adm-links-list');
+      wrap.innerHTML = (appState.contact_links || []).map((l, idx) => `
+        <div class="p-3.5 rounded-2xl bg-princess-50/70 border border-princess-200 flex flex-col gap-2">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+            <input type="text" data-lnk-idx="${idx}" data-lnk-field="title" value="${escapeHtml(l.title)}" placeholder="ชื่อปุ่ม" class="pp-input text-xs"/>
+            <input type="text" data-lnk-idx="${idx}" data-lnk-field="subtitle" value="${escapeHtml(l.subtitle || '')}" placeholder="คำอธิบายสั้น" class="pp-input text-xs"/>
+            <input type="url" data-lnk-idx="${idx}" data-lnk-field="url" value="${escapeHtml(l.url)}" placeholder="https://..." class="pp-input text-xs"/>
+            <input type="url" data-lnk-idx="${idx}" data-lnk-field="icon_url" value="${escapeHtml(l.icon_url || '')}" placeholder="URL ไอคอน PNG (ถ้ามี)" class="pp-input text-xs"/>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-xs text-princess-700 cursor-pointer">
+              <input type="checkbox" data-lnk-vis="${idx}" ${l.is_visible !== false ? 'checked' : ''} class="accent-princess-500"/>
+              <span>แสดงหน้าร้าน</span>
+            </label>
+            <button type="button" data-del-lnk="${idx}" class="px-3 py-1 rounded-xl bg-white border border-rose-200 text-rose-500 text-xs font-semibold">ลบลิงก์</button>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('input[data-lnk-idx]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          appState.contact_links[Number(inp.dataset.lnkIdx)][inp.dataset.lnkField] = inp.value;
+        });
+      });
+      wrap.querySelectorAll('input[data-lnk-vis]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          appState.contact_links[Number(chk.dataset.lnkVis)].is_visible = chk.checked;
+        });
+      });
+      wrap.querySelectorAll('button[data-del-lnk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.contact_links.splice(Number(btn.dataset.delLnk), 1);
+          saveLocalState();
+          renderAdminLinks();
+          renderPublicView();
+        });
+      });
+    }
+
+    function renderAdminReviews() {
+      const wrap = document.getElementById('adm-reviews-list');
+      if (!appState.reviews.length) {
+        wrap.innerHTML = `<div class="text-xs text-[#9b7282] text-center py-6">ยังไม่มีรีวิวในระบบ</div>`;
+        return;
+      }
+      wrap.innerHTML = appState.reviews.map((r, idx) => `
+        <div class="p-3.5 rounded-2xl bg-princess-50/70 border border-princess-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-display font-bold text-sm text-princess-700">${escapeHtml(r.nickname)}</span>
+              <span class="inline-flex items-center gap-0.5">${renderStarsHTML(r.rating, 'w-3 h-3')}</span>
+              ${r.is_pinned ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-champagne-100 border border-champagne-300 text-champagne-500 font-semibold">ปักหมุด</span>' : ''}
+              ${r.is_approved === false ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 font-semibold">ซ่อนอยู่</span>' : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">แสดงหน้าร้าน</span>'}
+            </div>
+            <p class="text-xs text-[#5c3a47]">${escapeHtml(r.content)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <button type="button" data-rev-act="approve" data-rev-idx="${idx}" class="px-2.5 py-1 rounded-xl bg-white border border-princess-200 text-[11px] font-semibold text-princess-700">${r.is_approved === false ? 'อนุมัติ' : 'ซ่อน'}</button>
+            <button type="button" data-rev-act="pin" data-rev-idx="${idx}" class="px-2.5 py-1 rounded-xl bg-white border border-champagne-300 text-[11px] font-semibold text-champagne-500">${r.is_pinned ? 'เลิกปักหมุด' : 'ปักหมุด'}</button>
+            <button type="button" data-rev-act="delete" data-rev-idx="${idx}" class="px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-[11px] font-semibold text-rose-500">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('button[data-rev-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.revIdx);
+          const act = btn.dataset.revAct;
+          if (act === 'approve') appState.reviews[i].is_approved = appState.reviews[i].is_approved === false;
+          if (act === 'pin') appState.reviews[i].is_pinned = !appState.reviews[i].is_pinned;
+          if (act === 'delete') appState.reviews.splice(i, 1);
+          saveLocalState();
+          renderAdminReviews();
+          renderPublicView();
+          showToast('อัปเดตสถานะรีวิวเรียบร้อยแล้วค่ะ');
+        });
+      });
+    }
+
+    // ---------- File to DataURL Helper ----------
+    function bindFileToInput(fileInputId, targetUrlInputId) {
+      const fileEl = document.getElementById(fileInputId);
+      if (!fileEl) return;
+      fileEl.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById(targetUrlInputId).value = reader.result;
+          showToast('อัปโหลดรูปภาพเรียบร้อย กดบันทึกได้เลยนะคะ');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ---------- Review Modal Pickers ----------
+    function initReviewPickers() {
+      const starWrap = document.getElementById('rev-star-selector');
+      const ratingInp = document.getElementById('rev-rating');
+      const drawStars = (val) => {
+        starWrap.innerHTML = [1, 2, 3, 4, 5].map(n => `
+          <button type="button" data-star="${n}" class="w-8 h-8 transition active:scale-90">
+            ${n <= val ? SVG_ICONS.starFull : SVG_ICONS.starEmpty}
+          </button>
+        `).join('');
+        starWrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            const v = Number(b.dataset.star);
+            ratingInp.value = v;
+            drawStars(v);
+            playClickChime();
+          });
+        });
+      };
+      drawStars(5);
+            const moodWrap = document.getElementById('rev-mood-picker');
+      const moodInp = document.getElementById('rev-mood');
+      const moods = [
+        { id: 'crown', label: 'มงกุฎ' },
+        { id: 'heart', label: 'หัวใจ' },
+        { id: 'sparkle', label: 'วิ้งวับ' },
+        { id: 'ribbon', label: 'โบว์' }
+      ];
+      const drawMoods = (selected) => {
+        moodWrap.innerHTML = moods.map(m => `
+          <button type="button" data-mood="${m.id}"
+            class="px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-1.5 transition ${m.id === selected ? 'bg-princess-100 border-princess-400 text-princess-700' : 'bg-white border-princess-200 text-[#8a6070]'}">
+            <span class="w-4 h-4 text-princess-500">${SVG_ICONS[m.id]}</span>
+            <span>${m.label}</span>
+          </button>
+        `).join('');
+        moodWrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            moodInp.value = b.dataset.mood;
+            drawMoods(b.dataset.mood);
+            playClickChime();
+          });
+        });
+      };
+      drawMoods('crown');
+    }
+
+    // ---------- Hash Router (#/ and #/admin) ----------
+    function handleRoute() {
+      const hash = window.location.hash || '#/';
+      const pubView = document.getElementById('public-view');
+      const admView = document.getElementById('admin-view');
+      const musicWidget = document.getElementById('music-widget');
+      if (hash.startsWith('#/admin')) {
+        pubView.classList.add('hidden');
+        musicWidget.classList.add('hidden');
+        admView.classList.remove('hidden');
+        renderAdminForms();
+      } else {
+        admView.classList.add('hidden');
+        pubView.classList.remove('hidden');
+        musicWidget.classList.remove('hidden');
+        renderPublicView();
+      }
+    }
+
+    // ---------- Event Listeners & Init ----------
+    window.addEventListener('hashchange', handleRoute);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initReviewPickers();
+      initSupabaseFromStorage();
+      renderPublicView();
+      handleRoute();
+
+      // Bind file uploads in Admin
+      bindFileToInput('adm-cover-file', 'adm-cover-url');
+      bindFileToInput('adm-avatar-file', 'adm-avatar-url');
+      bindFileToInput('adm-frame-file', 'adm-frame-url');
+      bindFileToInput('adm-qr-file', 'adm-qr-url');
+
+      // Global click burst + chime on buttons & avatar
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('button, #pub-line-cta, #avatar-burst-btn');
+        if (trigger && !trigger.closest('#admin-view')) {
+          playClickChime();
+          spawnBurst(e.clientX, e.clientY);
+        }
+      });
+
+      // Top quick toggles
+      document.getElementById('toggle-falling-btn').addEventListener('click', () => {
+        appState.site_settings.falling_enabled = !appState.site_settings.falling_enabled;
+        saveLocalState();
+        renderPublicView();
+      });
+      document.getElementById('toggle-sfx-btn').addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        renderPublicView();
+      });
+
+      // Copy payment info buttons
+      document.querySelectorAll('.copy-pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.copyTarget;
+          const p = appState.payment_settings;
+          if (t === 'kbank') copyText(p.kbank_number, 'คัดลอกเลขบัญชีกสิกรไทยแล้วค่ะ');
+          if (t === 'wallet') copyText(p.wallet_number, 'คัดลอกเบอร์ TrueMoney Wallet แล้วค่ะ');
+          if (t === 'memo') copyText(p.slip_memo, 'คัดลอกบันทึกช่วยจำแนบสลิปแล้วค่ะ');
+        });
+      });
+
+      // Download QR Image
+      document.getElementById('download-qr-btn').addEventListener('click', () => {
+        const url = appState.payment_settings.qr_url;
+        if (!url) {
+          showToast('ยังไม่ได้อัปโหลดรูป QR Code กรุณาอัปโหลดในหน้าแอดมินค่ะ', 'warn');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'promptpay-qr.png';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('กำลังบันทึกรูป QR Code ค่ะ');
+      });
+
+      // Music widget controls
+      document.getElementById('music-play-btn').addEventListener('click', togglePlayMusic);
+      document.getElementById('music-prev-btn').addEventListener('click', () => {
+        const len = appState.music_tracks.length || 1;
+        currentTrackIdx = (currentTrackIdx - 1 + len) % len;
+        if (isMusicPlaying) { isMusicPlaying = false; togglePlayMusic(); } else { updateMusicUI(); }
+      });
+      document.getElementById('music-next-btn').addEventListener('click', () => {
+        const len = appState.music_tracks.length || 1;
+        currentTrackIdx = (currentTrackIdx + 1) % len;
+        if (isMusicPlaying) { isMusicPlaying = false; togglePlayMusic(); } else { updateMusicUI(); }
+      });
+      document.getElementById('music-volume').addEventListener('input', (e) => {
+        document.getElementById('bg-audio').volume = parseFloat(e.target.value);
+      });
+      document.getElementById('music-mute-btn').addEventListener('click', () => {
+        const audio = document.getElementById('bg-audio');
+        audio.muted = !audio.muted;
+        document.getElementById('music-mute-icon').innerHTML = audio.muted
+          ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`
+          : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/>`;
+      });
+            // Review Modal open/close & submit
+      const modal = document.getElementById('review-modal');
+      document.getElementById('open-review-modal-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('close-review-modal-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('rev-image-file').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingReviewImageData = reader.result;
+          document.getElementById('rev-image-preview').src = pendingReviewImageData;
+          document.getElementById('rev-image-preview-wrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('rev-clear-image').addEventListener('click', () => {
+        pendingReviewImageData = '';
+        document.getElementById('rev-image-file').value = '';
+        document.getElementById('rev-image-preview-wrap').classList.add('hidden');
+      });
+      document.getElementById('review-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newReview = {
+          id: 'rev-' + Date.now(),
+          nickname: document.getElementById('rev-nickname').value.trim(),
+          rating: Number(document.getElementById('rev-rating').value || 5),
+          mood: document.getElementById('rev-mood').value || 'crown',
+          content: document.getElementById('rev-content').value.trim(),
+          image_url: pendingReviewImageData,
+          is_approved: true,
+          is_pinned: false,
+          created_at: new Date().toISOString()
+        };
+        appState.reviews.unshift(newReview);
+        saveLocalState();
+        if (supabaseClient) {
+          await supabaseClient.from('reviews').insert(newReview).catch(() => {});
+        }
+        e.target.reset();
+        pendingReviewImageData = '';
+        document.getElementById('rev-image-preview-wrap').classList.add('hidden');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        renderPublicView();
+        showToast('ขอบคุณสำหรับรีวิวน่ารักๆ นะคะ');
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2);
+      });
+
+      // Admin Login / Demo Enter
+      const enterWorkspace = () => {
+        document.getElementById('admin-login-screen').classList.add('hidden');
+        document.getElementById('admin-workspace').classList.remove('hidden');
+        document.getElementById('admin-logout-btn').classList.remove('hidden');
+        renderAdminForms();
+      };
+      document.getElementById('admin-demo-enter-btn').addEventListener('click', () => {
+        enterWorkspace();
+        showToast('เข้าสู่โหมดจัดการในเครื่องแล้วค่ะ');
+      });
+      document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!supabaseClient) {
+          showToast('ยังไม่ได้เชื่อมต่อ Supabase กดเข้าโหมดทดลองได้ค่ะ', 'warn');
+          return;
+        }
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast('เข้าสู่ระบบไม่สำเร็จ: ' + error.message, 'warn');
+        } else {
+          enterWorkspace();
+          showToast('เข้าสู่ระบบ Supabase เรียบร้อยแล้วค่ะ');
+        }
+      });
+      document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+        if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
+        document.getElementById('admin-workspace').classList.add('hidden');
+        document.getElementById('admin-login-screen').classList.remove('hidden');
+        document.getElementById('admin-logout-btn').classList.add('hidden');
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('admin-tab-active'));
+          btn.classList.add('admin-tab-active');
+          document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-' + btn.dataset.adminTab).classList.remove('hidden');
+        });
+      });      // Admin Save Buttons
+      document.getElementById('save-profile-btn').addEventListener('click', async () => {
+        Object.assign(appState.site_settings, {
+          shop_name: document.getElementById('adm-shop-name').value.trim(),
+          status_text: document.getElementById('adm-status-text').value.trim(),
+          shop_bio: document.getElementById('adm-shop-bio').value.trim(),
+          cover_url: document.getElementById('adm-cover-url').value.trim(),
+          avatar_url: document.getElementById('adm-avatar-url').value.trim(),
+          frame_preset: document.getElementById('adm-frame-preset').value,
+          frame_url: document.getElementById('adm-frame-url').value.trim(),
+          theme_accent: document.getElementById('adm-theme-accent').value,
+          footer_text: document.getElementById('adm-footer-text').value.trim()
+        });
+        saveLocalState();
+        if (supabaseClient) {
+          await supabaseClient.from('site_settings').upsert({ id: 1, ...appState.site_settings }).catch(() => {});
+        }
+        renderPublicView();
+        showToast('บันทึกข้อมูลโปรไฟล์และธีมแล้วค่ะ');
+      });
+
+      document.getElementById('save-effects-btn').addEventListener('click', () => {
+        appState.site_settings.falling_enabled = document.getElementById('adm-falling-enabled').checked;
+        appState.site_settings.falling_urls = document.getElementById('adm-falling-urls').value;
+        appState.site_settings.burst_enabled = document.getElementById('adm-burst-enabled').checked;
+        appState.site_settings.burst_urls = document.getElementById('adm-burst-urls').value;
+        saveLocalState();
+        renderPublicView();
+        showToast('บันทึกการตั้งค่าเอฟเฟกต์แล้วค่ะ');
+      });
+
+      document.getElementById('add-track-btn').addEventListener('click', () => {
+        appState.music_tracks.push({ id: 'trk-' + Date.now(), title: 'เพลงใหม่', audio_url: '', sort_order: appState.music_tracks.length + 1 });
+        saveLocalState();
+        renderAdminTracks();
+      });
+
+      document.getElementById('save-payment-btn').addEventListener('click', async () => {
+        Object.assign(appState.payment_settings, {
+          kbank_number: document.getElementById('adm-kbank-number').value.trim(),
+          kbank_name: document.getElementById('adm-kbank-name').value.trim(),
+          wallet_number: document.getElementById('adm-wallet-number').value.trim(),
+          wallet_name: document.getElementById('adm-wallet-name').value.trim(),
+          qr_url: document.getElementById('adm-qr-url').value.trim(),
+          qr_name: document.getElementById('adm-qr-name').value.trim(),
+          slip_memo: document.getElementById('adm-slip-memo').value.trim()
+        });
+        saveLocalState();
+        if (supabaseClient) {
+          await supabaseClient.from('payment_settings').upsert({ id: 1, ...appState.payment_settings }).catch(() => {});
+        }
+        renderPublicView();
+        showToast('บันทึกข้อมูลการชำระเงินเรียบร้อยแล้วค่ะ');
+      });
+
+      document.getElementById('add-link-btn').addEventListener('click', () => {
+        appState.contact_links.push({ id: 'lnk-' + Date.now(), title: 'ลิงก์ใหม่', subtitle: '', url: 'https://', icon_url: '', icon_preset: 'heart', sort_order: appState.contact_links.length + 1, is_visible: true });
+        renderAdminLinks();
+      });
+
+      document.getElementById('save-links-btn').addEventListener('click', () => {
+        appState.site_settings.line_url = document.getElementById('adm-line-url').value.trim();
+        appState.site_settings.line_subtitle = document.getElementById('adm-line-subtitle').value.trim();
+        saveLocalState();
+        renderPublicView();
+        showToast('บันทึกลิงก์ติดต่อทั้งหมดแล้วค่ะ');
+      });
+
+      document.getElementById('save-sb-config-btn').addEventListener('click', () => {
+        const url = document.getElementById('adm-sb-url').value.trim();
+        const key = document.getElementById('adm-sb-key').value.trim();
+        if (!url || !key) {
+          showToast('กรุณากรอก URL และ Anon Key ให้ครบค่ะ', 'warn');
+          return;
+        }
+        localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key }));
+        supabaseClient = window.supabase.createClient(url, key);
+        isSupabaseConnected = true;
+        updateConnectionBadge();
+        syncFromSupabase();
+        showToast('บันทึกการตั้งค่า Supabase แล้วค่ะ');
+      });
+
+      document.getElementById('disconnect-sb-btn').addEventListener('click', () => {
+        localStorage.removeItem(SB_CONFIG_KEY);
+        supabaseClient = null;
+        isSupabaseConnected = false;
+        updateConnectionBadge();
+        showToast('ตัดการเชื่อมต่อ Supabase แล้ว');
+      });
+
+      document.getElementById('copy-sql-btn').addEventListener('click', () => {
+        copyText(document.getElementById('sql-schema-block').textContent, 'คัดลอกคำสั่ง SQL เรียบร้อยแล้วค่ะ');
+      });
+    });
+  </script>
+</body>
+</html>
